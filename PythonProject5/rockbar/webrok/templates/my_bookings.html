@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Мои билеты</h2>
+
+{% for b in bookings %}
+<div class="card">
+    <h3>{{ b.concert.title }} — {{ b.concert.band }}</h3>
+    <p><strong>{{ b.concert.date|date:"d.m.Y H:i" }}</strong></p>
+    <p>{{ b.quantity }} билет(ов) × {{ b.concert.price }} ₽ = <strong>{{ b.total_price }} ₽</strong></p>
+
+    {% if b.status == 'approved' %}
+        <span style="color:#4caf50">Подтверждено</span>
+    {% elif b.status == 'rejected' %}
+        <span style="color:#e63946">Отклонено</span>
+    {% else %}
+        <span style="color:#ff9800">На рассмотрении</span>
+    {% endif %}
+</div>
+{% empty %}
+<p>У вас пока нет бронирований.</p>
+{% endfor %}
+{% endblock %}

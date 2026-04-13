@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Афиша концертов</h2>
+{% for concert in concerts %}
+<div class="card">
+    <h3>{{ concert.title }}</h3>
+    <p>{{ concert.band }}</p>
+    <p>{{ concert.date|date:"d.m.Y H:i" }}</p>
+    <p>{{ concert.price }} руб.</p>
+    <p>Свободных мест: {{ concert.available_tickets }}</p>
+    {% if concert.description %}<p style="margin-top:8px;">{{ concert.description }}</p>{% endif %}
+    <a href="/booking/{{ concert.id }}/" class="btn" style="margin-top:15px;">Купить билет</a>
+</div>
+{% empty %}
+<p>Концертов пока нет.</p>
+{% endfor %}
+{% endblock %}

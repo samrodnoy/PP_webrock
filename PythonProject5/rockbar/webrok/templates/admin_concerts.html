@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Управление концертами</h2>
+
+<a href="{% url 'admin:webrok_concert_add' %}" class="btn">+ Добавить новый концерт</a>
+
+<br><br>
+
+{% for c in concerts %}
+<div class="card">
+    <h3>{{ c.title }} — {{ c.band }}</h3>
+    <p>{{ c.date|date:"d.m.Y H:i" }} | {{ c.price }} ₽ | Свободно: {{ c.available_tickets }} / {{ c.total_tickets }}</p>
+
+    <a href="{% url 'admin:webrok_concert_change' c.id %}" class="btn">Редактировать</a>
+    <a href="{% url 'admin:webrok_concert_delete' c.id %}" class="btn btn-outline" style="color:#e63946;">Удалить</a>
+</div>
+{% empty %}
+<p>Концертов пока нет. Добавьте первый через кнопку выше.</p>
+{% endfor %}
+
+{% endblock %}
