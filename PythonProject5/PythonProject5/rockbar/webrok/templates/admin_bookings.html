@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Управление бронированиями (Заявки)</h2>
+
+{% for b in bookings %}
+<div class="card">
+    <h3>{{ b.concert.title }} — {{ b.concert.band }}</h3>
+    <p><strong>Пользователь:</strong> {{ b.user.username }} ({{ b.full_name }})</p>
+    <p><strong>Телефон:</strong> {{ b.phone }} | <strong>Email:</strong> {{ b.email }}</p>
+    <p><strong>Количество билетов:</strong> {{ b.quantity }} шт.</p>
+    <p><strong>Дата запроса:</strong> {{ b.created_at|date:"d.m.Y H:i" }}</p>
+
+    {% if b.status == 'pending' %}
+        <a href="{% url 'approve_booking' b.id %}" class="btn" style="background:#4caf50; margin-right:10px;">Подтвердить</a>
+        <a href="{% url 'reject_booking' b.id %}" class="btn btn-outline" style="color:#e63946;">Отклонить</a>
+    {% elif b.status == 'approved' %}
+        <span style="color:#4caf50; font-weight:bold;">Подтверждено</span>
+    {% else %}
+        <span style="color:#e63946; font-weight:bold;">Отклонено</span>
+    {% endif %}
+</div>
+{% empty %}
+<p>Пока нет заявок на бронирование.</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Статистика бронирований</h2>
+
+<div class="card">
+    <h3>Общая статистика</h3>
+    <p><strong>Всего концертов:</strong> {{ total_concerts }}</p>
+    <p><strong>Всего бронирований:</strong> {{ total_bookings }}</p>
+    <p><strong>Подтверждённых бронирований:</strong> {{ approved_bookings }}</p>
+</div>
+
+{% if chart %}
+    <div class="card">
+        <h3>Топ-10 концертов по бронированиям</h3>
+        <img src="data:image/png;base64,{{ chart }}" alt="График статистики" style="max-width:100%; height:auto;">
+    </div>
+{% endif %}
+
+{% endblock %}

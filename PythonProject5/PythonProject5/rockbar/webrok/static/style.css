@@ -1,0 +1,289 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111;
+    color: #f0f0f0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-weight: 300;
+}
+
+/* Навбар */
+nav {
+    background: #0a0a0a;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e63946;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #e63946;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #e63946;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* Контейнер */
+.container {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 30px;
+}
+
+/* Кнопки */
+.btn {
+    background: #e63946;
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #c1121f;
+    color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #e63946;
+    color: #e63946;
+    margin-left: 12px;
+}
+
+.btn-outline:hover {
+    background: #e63946;
+    color: white;
+}
+
+/* Карточка */
+.card {
+    background: #1a1a1a;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+    border-radius: 3px;
+    border-left: 3px solid #e63946;
+}
+
+.card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.card p {
+    margin-bottom: 7px;
+    color: #999;
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.card strong {
+    color: #f0f0f0;
+    font-weight: 600;
+}
+
+/* Форма */
+form p {
+    margin-bottom: 16px;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    color: #f0f0f0;
+    border-radius: 2px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    transition: border 0.2s;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #e63946;
+}
+
+form label {
+    display: block;
+    margin-bottom: 6px;
+    color: #888;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Сообщения */
+.messages {
+    margin: 20px 0;
+}
+
+.messages .success {
+    color: #4caf50;
+    padding: 12px 16px;
+    background: #1a2e1a;
+    border-left: 3px solid #4caf50;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.messages .error {
+    color: #e63946;
+    padding: 12px 16px;
+    background: #2e1a1a;
+    border-left: 3px solid #e63946;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* Ошибки формы */
+.errorlist {
+    color: #e63946;
+    background: #2e1a1a;
+    padding: 8px 12px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    list-style: none;
+    font-size: 13px;
+}
+
+ul.errorlist li {
+    margin: 0;
+}
+
+/* Заголовки */
+h1 {
+    font-size: 52px;
+    font-weight: 800;
+    color: #e63946;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #e63946;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h3 {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Ссылки */
+a {
+    color: #e63946;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #c1121f;
+}
+
+/* Главная */
+.hero {
+    padding: 40px 0 60px;
+}
+
+.hero h1 {
+    font-size: 64px;
+    margin-bottom: 8px;
+}
+
+.hero-sub {
+    font-size: 13px;
+    font-weight: 400;
+    color: white;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+
+.hero-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: #bbb;
+    line-height: 1.9;
+    margin-bottom: 14px;
+    max-width: 650px;
+}
+
+.hero-info-block {
+    display: flex;
+    gap: 50px;
+    margin: 35px 0 40px;
+    flex-wrap: wrap;
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+    padding: 20px 0;
+}
+
+.hero-info-item {
+    font-size: 12px;
+    color: #555;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero-info-item span {
+    display: block;
+    color: #ccc;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-top: 4px;
+}
+
+/* Разделитель */
+.divider {
+    border: none;
+    border-top: 1px solid #222;
+    margin: 30px 0;
+}

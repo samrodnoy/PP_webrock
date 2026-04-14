@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Регистрация</h2>
+<form method="post" style="max-width:400px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if form.errors %}
+        <div style="color:red;">
+            {{ form.errors }}
+        </div>
+    {% endif %}
+    <button type="submit" class="btn">Зарегистрироваться</button>
+</form>
+<p style="margin-top:15px;">Уже есть аккаунт? <a href="/login/">Войти</a></p>
+{% endblock %}

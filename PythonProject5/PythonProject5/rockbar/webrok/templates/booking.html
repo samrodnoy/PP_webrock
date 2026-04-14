@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Бронирование билетов</h2>
+<div class="card">
+    <h3>{{ concert.title }}</h3>
+    <p>{{ concert.band }}</p>
+    <p>{{ concert.date|date:"d.m.Y H:i" }}</p>
+    <p>{{ concert.price }} руб. за билет</p>
+    <p>Свободных мест: {{ concert.available_tickets }}</p>
+</div>
+<form method="post" style="max-width:500px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <br>
+    <button type="submit" class="btn">Забронировать</button>
+</form>
+{% endblock %}
